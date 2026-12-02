@@ -6,6 +6,7 @@ import { LoadingSpinner } from '@/shared/ui/feedback/LoadingSpinner';
 import { useAuthStore } from '@/app/store/authStore';
 import type { Patient } from '@/shared/api/types/patient.types';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
+import { getApiFailure } from '@/shared/api/apiError';
 
 const PatientDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -18,7 +19,6 @@ const PatientDetailPage: React.FC = () => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const canEdit = hasRole(['admin', 'receptionist']);
   const canDelete = hasRole(['admin', 'receptionist']);
 
   const fetchPatient = useCallback(async () => {
@@ -28,11 +28,12 @@ const PatientDetailPage: React.FC = () => {
     try {
       const data = await patientService.getById(Number(id));
       setPatient(data);
-    } catch (err: any) {
-      if (err.response?.status === 404) {
+    } catch (err: unknown) {
+      const failure = getApiFailure(err);
+      if (failure.status === 404) {
         setError('Patient not found.');
       } else {
-        setError(err.response?.data?.message || 'Failed to load patient details.');
+        setError(failure.message || 'Failed to load patient details.');
       }
     } finally {
       setIsLoading(false);
@@ -40,6 +41,8 @@ const PatientDetailPage: React.FC = () => {
   }, [id]);
 
   useEffect(() => {
+    // Data fetching sets loading state and completes asynchronously.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchPatient();
   }, [fetchPatient]);
 
@@ -49,8 +52,8 @@ const PatientDetailPage: React.FC = () => {
     try {
       await patientService.delete(Number(id));
       navigate('/patients', { replace: true });
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Failed to delete patient.');
+    } catch (err: unknown) {
+      setError(getApiFailure(err).message || 'Failed to delete patient.');
       setShowDeleteConfirm(false);
     } finally {
       setIsDeleting(false);

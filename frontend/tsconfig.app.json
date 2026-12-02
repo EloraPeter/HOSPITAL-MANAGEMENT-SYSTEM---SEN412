@@ -21,11 +21,10 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    /* Path Aliases - ADD THIS */
-    "baseUrl": ".",
+    /* Path Aliases */
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src/main.tsx"]
 }

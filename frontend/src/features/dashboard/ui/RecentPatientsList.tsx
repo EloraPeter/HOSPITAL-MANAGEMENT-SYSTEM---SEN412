@@ -2,7 +2,6 @@ import React from 'react';
 import { Badge } from 'react-bootstrap';
 import { Clock, Droplet } from 'react-bootstrap-icons';
 import type { PatientWithUser } from '@/entities/patient/model/patient.types';
-import { BLOOD_GROUPS } from '@/entities/patient/model/patient.constants';
 
 interface RecentPatientsListProps {
   patients: PatientWithUser[];

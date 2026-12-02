@@ -1,111 +1,40 @@
-# MediCare Pro - Hospital Management System
+# Hospital Management System (SEN 412)
 
-A comprehensive, modern Hospital Management System built with React, TypeScript, and Bootstrap. Designed to streamline healthcare operations, enhance patient care, and improve administrative efficiency through an intuitive digital platform.
+An academic hospital-management project combining a Python clinical-records exercise, database and use-case diagrams, team documentation, and an in-progress React frontend. It is not a production hospital system and must not be used with real patient information.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178C6?logo=typescript)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap)
-![Zustand](https://img.shields.io/badge/Zustand-4.5-000000?logo=zustand)
-![License](https://img.shields.io/badge/license-MIT-green)
+## Repository contents
 
----
+- `clinical_records.py` — Python clinical-records module.
+- `Project_schema/` — ERD and use-case diagram.
+- `docs/` — testing notes and user guides.
+- `todo.md` — team plan and unfinished work.
+- `frontend/` — React, TypeScript, and Vite interface prototype.
 
-## Overview
+The frontend currently routes to authentication, dashboard, patient, appointment, and staff screens. Additional billing, reports, pharmacy, and prescription modules are still scaffolding and are not fully integrated. The repository does not include the matching API server expected by the frontend, so data operations require a separately configured backend. The screens and sample data are not evidence of a clinically validated system.
 
-MediCare Pro is a full-featured healthcare management platform that connects patients, doctors, and administrative staff in a unified system. The application facilitates appointment scheduling, patient record management, prescription tracking, billing, and reporting - all from a single, easy-to-use interface.
+## Frontend setup
 
-Built with modern web technologies and following Feature-Sliced Design architecture, the system is scalable, maintainable, and ready for production deployment.
+Requires Node.js and npm.
 
----
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-## Table of Contents
+Available checks:
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Technology Stack](#technology-stack)
-- [Project Architecture](#project-architecture)
-- [Getting Started](#getting-started)
-- [Database Design](#database-design)
-- [User Roles & Permissions](#user-roles--permissions)
-- [Application Routes](#application-routes)
-- [API Integration](#api-integration)
-- [Development Guide](#development-guide)
-- [License](#license)
+```sh
+npm run build
+npm run lint
+```
 
----
+`npm run build` and `npm run lint` check the application module graph reachable from `src/main.tsx`. Separate feature scaffolding that is not imported by the app is not covered by these checks. API calls require a separately implemented and configured backend.
 
-## Key Features
+## Python exercise
 
-### Authentication & Security
-- Multi-role authentication system with JWT tokens
-- Role-based access control with granular permissions
-- Session persistence with secure token storage
-- Password recovery and reset workflow
+Inspect `clinical_records.py` and the supporting project notes for its current dependencies and runnable behavior before execution. This repository does not provide a complete deployment configuration for the Python module.
 
-### Dashboard & Analytics
-- Real-time hospital statistics and key performance indicators
-- Daily appointment summaries with status tracking
-- Department occupancy monitoring with visual indicators
-- Revenue tracking with monthly comparison charts
-- Weekly patient admission and discharge flow visualization
+## Privacy and safety
 
-### Patient Management
-- Complete patient registration with medical history
-- Advanced search and filtering capabilities
-- Emergency contact and insurance information storage
-- Blood group, allergy, and medical condition tracking
-- Patient status monitoring (admitted, discharged, under observation)
-
-### Appointment Scheduling
-- Streamlined appointment creation with doctor availability
-- Time slot management with conflict prevention
-- Appointment status workflow (pending, approved, in-progress, completed)
-- Calendar and list view options
-
-### Clinical Features
-- Medical record creation and management
-- Prescription generation with dosage and refill tracking
-- Lab test ordering and result management
-- Discharge summary generation with follow-up instructions
-
-### Financial Management
-- Automated billing based on appointments and services
-- Payment tracking with multiple payment methods
-- Insurance verification and claims processing
-- Financial reporting and revenue analytics
-
-### User Experience
-- Responsive design optimized for desktop and mobile devices
-- Intuitive navigation with collapsible sidebar
-- Dark and light theme support
-- Form validation with real-time feedback
-- Toast notifications for system events
-
----
-
-## Technology Stack
-
-| Category | Technology | Purpose |
-|----------|------------|---------|
-| **Frontend Framework** | React 18 | User interface component library |
-| **Language** | TypeScript 5.4 | Type-safe development |
-| **Build Tool** | Vite 5 | Fast development and building |
-| **UI Framework** | Bootstrap 5.3 | Responsive layout and components |
-| **CSS Preprocessor** | SCSS/Sass | Advanced styling with variables and mixins |
-| **State Management** | Zustand 4.5 | Lightweight global state |
-| **Routing** | React Router 6 | Client-side navigation |
-| **Form Handling** | React Hook Form 7 | Performant form management |
-| **Validation** | Zod 3.23 | Schema-based validation |
-| **HTTP Client** | Axios 1.7 | API communication |
-| **Icons** | Bootstrap Icons, Lucide React | UI icons |
-| **Notifications** | React Toastify | Toast messages |
-| **Date Utilities** | date-fns 3.6 | Date manipulation |
-
----
-
-## Project Architecture
-
-The project follows **Feature-Sliced Design**, a modern architectural methodology for frontend applications that emphasizes separation of concerns and scalability.
-
-### Layer Structure
+Use synthetic data only. This coursework prototype has not been validated for patient care, privacy compliance, access control, or production security.

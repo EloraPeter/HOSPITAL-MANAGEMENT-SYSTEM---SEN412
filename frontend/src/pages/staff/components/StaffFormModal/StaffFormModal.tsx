@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Modal, Form, Button, Row, Col } from 'react-bootstrap';
 import { DEPARTMENTS, STAFF_TYPES, STAFF_STATUSES } from '@/entities/staff/model/staff.constants';
-import type { StaffMember } from '@/entities/staff/model/staff.types';
 
 interface StaffFormModalProps {
   show: boolean;

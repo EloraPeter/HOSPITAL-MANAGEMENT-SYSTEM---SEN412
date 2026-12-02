@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dropdown, Badge } from 'react-bootstrap';
+import { Dropdown } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { 
   Search, 

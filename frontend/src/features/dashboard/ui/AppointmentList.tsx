@@ -1,10 +1,10 @@
 import React from 'react';
 import { Badge } from 'react-bootstrap';
 import { Clock } from 'react-bootstrap-icons';
-import type { Appointment } from '@/shared/api/types/appointment.types';
+import type { AppointmentWithDetails } from '@/entities/appointment/model/appointment.types';
 
 interface AppointmentListProps {
-  appointments: Appointment[];
+  appointments: AppointmentWithDetails[];
 }
 
 const statusColors: Record<string, string> = {
@@ -42,7 +42,9 @@ export const AppointmentList: React.FC<AppointmentListProps> = ({ appointments }
           </div>
         ) : (
           appointments.map((apt) => {
-            const initials = apt.patient.name
+            const patientName = `${apt.patient.user.first_name} ${apt.patient.user.last_name}`.trim();
+            const doctorName = `${apt.doctor.user.first_name} ${apt.doctor.user.last_name}`.trim();
+            const initials = patientName
               .split(' ')
               .map((n) => n[0])
               .join('')
@@ -65,9 +67,9 @@ export const AppointmentList: React.FC<AppointmentListProps> = ({ appointments }
                     <span className="fw-bold text-primary small">{initials}</span>
                   </div>
                   <div>
-                    <p className="mb-0 fw-semibold small">{apt.patient.name}</p>
+                    <p className="mb-0 fw-semibold small">{patientName}</p>
                     <small className="text-muted d-block">
-                      Dr. {apt.doctor.name} • {apt.doctor.specialty || 'General'}
+                      Dr. {doctorName} • {apt.doctor.specialty || 'General'}
                     </small>
                     <small className="text-muted d-flex align-items-center gap-1 mt-1">
                       <Clock size={12} />

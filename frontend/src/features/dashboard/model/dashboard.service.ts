@@ -5,6 +5,8 @@ import type { DashboardData } from './dashboard.types';
 import type { Patient } from '@/shared/api/types/patient.types';
 import type { Doctor } from '@/shared/api/types/doctor.types';
 import type { Appointment } from '@/shared/api/types/appointment.types';
+import type { AppointmentWithDetails } from '@/entities/appointment/model/appointment.types';
+import type { PatientWithUser } from '@/entities/patient/model/patient.types';
 
 export const dashboardService = {
   getDashboardData: async (): Promise<DashboardData> => {
@@ -66,7 +68,7 @@ export const dashboardService = {
     const weeklyFlow = generateWeeklyFlow(appointments);
 
     // Revenue data (last 6 months)
-    const revenueData = generateRevenueData(appointments);
+    const revenueData = generateRevenueData();
 
     return {
       stats: {
@@ -94,7 +96,7 @@ export const dashboardService = {
 };
 
 // Helper functions
-function mapAppointment(apt: Appointment) {
+function mapAppointment(apt: Appointment): AppointmentWithDetails {
   return {
     id: `APT-${apt.id}`,
     patient_id: String(apt.patient.id),
@@ -103,7 +105,7 @@ function mapAppointment(apt: Appointment) {
     time_slot: apt.time_slot,
     duration_minutes: 30,
     type: 'Consultation',
-    status: apt.status as any,
+    status: apt.status,
     reason: apt.notes || '',
     notes: apt.notes,
     created_at: apt.created_at,
@@ -115,7 +117,7 @@ function mapAppointment(apt: Appointment) {
         email: '',
         phone: '',
       },
-      blood_group: 'O+' as any,
+      blood_group: 'O+',
     },
     doctor: {
       user: {
@@ -128,13 +130,13 @@ function mapAppointment(apt: Appointment) {
   };
 }
 
-function mapPatient(patient: Patient) {
+function mapPatient(patient: Patient): PatientWithUser {
   return {
     id: `PAT-${patient.id}`,
     user_id: String(patient.user_id),
     date_of_birth: patient.date_of_birth || '',
-    blood_group: (patient.blood_type || 'O+') as any,
-    gender: 'other' as any,
+    blood_group: patient.blood_type || 'O+',
+    gender: 'other',
     emergency_contact_name: patient.emergency_contact || '',
     emergency_contact_phone: patient.emergency_contact_phone || '',
     emergency_contact_relationship: '',
@@ -187,7 +189,7 @@ function generateWeeklyFlow(appointments: Appointment[]) {
   });
 }
 
-function generateRevenueData(appointments: Appointment[]) {
+function generateRevenueData() {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const currentMonth = new Date().getMonth();
 

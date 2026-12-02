@@ -6,9 +6,11 @@ import { doctorService } from '@/shared/api/services/doctorService';
 import { AppointmentFormModal } from '@/features/appointment-scheduling/ui/AppointmentFormModal';
 import { LoadingSpinner } from '@/shared/ui/feedback/LoadingSpinner';
 import { useAuthStore } from '@/app/store/authStore';
-import type { Appointment } from '@/shared/api/types/appointment.types';
+import type { Appointment, AppointmentStatus } from '@/shared/api/types/appointment.types';
 import type { Patient } from '@/shared/api/types/patient.types';
 import type { Doctor } from '@/shared/api/types/doctor.types';
+import type { PaginationParams } from '@/shared/api/types/api.types';
+import { getApiFailure } from '@/shared/api/apiError';
 
 const APPOINTMENT_STATUSES: Record<string, string> = {
   scheduled: 'Scheduled',
@@ -55,7 +57,7 @@ const AppointmentListPage: React.FC = () => {
     setIsLoading(true);
     setError(null);
     try {
-      const params: any = { page, per_page: 15 };
+      const params: PaginationParams & { appointment_date?: string; status?: string; doctor_id?: string } = { page, per_page: 15 };
       if (dateFilter) params.appointment_date = dateFilter;
       if (statusFilter) params.status = statusFilter;
       if (doctorFilter) params.doctor_id = doctorFilter;
@@ -63,8 +65,8 @@ const AppointmentListPage: React.FC = () => {
       const response = await appointmentService.getAll(params);
       setAppointments(response.data);
       setMeta(response.meta);
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Failed to load appointments');
+    } catch (err: unknown) {
+      setError(getApiFailure(err).message || 'Failed to load appointments');
     } finally {
       setIsLoading(false);
     }
@@ -84,6 +86,8 @@ const AppointmentListPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    // The initial fetch completes asynchronously and updates the loading state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchAppointments(currentPage);
     fetchPatientsAndDoctors();
   }, [currentPage, fetchAppointments, fetchPatientsAndDoctors]);
@@ -124,17 +128,17 @@ const AppointmentListPage: React.FC = () => {
     try {
       await appointmentService.cancel(id);
       fetchAppointments(currentPage);
-    } catch (err: any) {
-      alert(err.response?.data?.message || 'Failed to cancel appointment');
+    } catch (err: unknown) {
+      alert(getApiFailure(err).message || 'Failed to cancel appointment');
     }
   };
 
-  const handleStatusUpdate = async (id: number, newStatus: string) => {
+  const handleStatusUpdate = async (id: number, newStatus: AppointmentStatus) => {
     try {
-      await appointmentService.update(id, { status: newStatus as any });
+      await appointmentService.update(id, { status: newStatus });
       fetchAppointments(currentPage);
-    } catch (err: any) {
-      alert(err.response?.data?.message || 'Failed to update status');
+    } catch (err: unknown) {
+      alert(getApiFailure(err).message || 'Failed to update status');
     }
   };
 

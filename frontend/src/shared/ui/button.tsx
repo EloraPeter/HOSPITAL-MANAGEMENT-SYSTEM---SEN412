@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
       size={size}
       disabled={disabled || isLoading}
       className={className}
-      {...props as any}
+      {...props}
     >
       {isLoading ? (
         <>

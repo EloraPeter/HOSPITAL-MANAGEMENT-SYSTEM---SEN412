@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Container, Row, Col, Button, Form, ButtonGroup, Modal } from 'react-bootstrap';
+import { Container, Row, Col, Button, Form, ButtonGroup } from 'react-bootstrap';
 import { Plus, Download, Upload, Filter, Search, LayoutList, Grid3x3 } from 'lucide-react';
 import { useStaff } from '@/features/staff-management/model/useStaff';
 import { StaffCard } from './components/StaffCard/StaffCard';

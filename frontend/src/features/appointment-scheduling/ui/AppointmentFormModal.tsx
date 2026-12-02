@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Modal, Form, Button, Row, Col, Alert } from 'react-bootstrap';
 import { appointmentService } from '@/shared/api/services/appointmentService';
+import { getApiFailure } from '@/shared/api/apiError';
 import type { Patient } from '@/shared/api/types/patient.types';
 import type { Doctor } from '@/shared/api/types/doctor.types';
 
@@ -63,7 +64,7 @@ export const AppointmentFormModal: React.FC<AppointmentFormModalProps> = ({
     setValidationErrors({});
 
     try {
-      await appointmentService.create(formData as any);
+      await appointmentService.create(formData);
       setFormData({
         patient_id: 0,
         doctor_id: 0,
@@ -74,12 +75,13 @@ export const AppointmentFormModal: React.FC<AppointmentFormModalProps> = ({
       });
       onSuccess?.();
       onHide();
-    } catch (err: any) {
-      if (err.response?.status === 422) {
-        setValidationErrors(err.response.data.errors || {});
-        setError(err.response.data.message || 'Validation failed');
+    } catch (err: unknown) {
+      const failure = getApiFailure(err);
+      if (failure.status === 422) {
+        setValidationErrors(failure.errors || {});
+        setError(failure.message || 'Validation failed');
       } else {
-        setError(err.response?.data?.message || 'Failed to create appointment');
+        setError(failure.message || 'Failed to create appointment');
       }
     } finally {
       setIsSubmitting(false);

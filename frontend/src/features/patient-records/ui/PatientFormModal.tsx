@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal, Form, Button, Row, Col, Alert } from 'react-bootstrap';
 import { patientService } from '@/shared/api/services/patientService';
 import type { CreatePatientRequest, BloodType } from '@/shared/api/types/patient.types';
+import { getApiFailure } from '@/shared/api/apiError';
 
 interface PatientFormModalProps {
   show: boolean;
@@ -80,12 +81,13 @@ export const PatientFormModal: React.FC<PatientFormModalProps> = ({ show, onHide
       
       onSuccess?.();
       onHide();
-    } catch (err: any) {
-      if (err.response?.status === 422) {
-        setValidationErrors(err.response.data.errors || {});
-        setError(err.response.data.message || 'Validation failed');
+    } catch (err: unknown) {
+      const failure = getApiFailure(err);
+      if (failure.status === 422) {
+        setValidationErrors(failure.errors || {});
+        setError(failure.message || 'Validation failed');
       } else {
-        setError(err.response?.data?.message || 'Failed to create patient');
+        setError(failure.message || 'Failed to create patient');
       }
     } finally {
       setIsSubmitting(false);

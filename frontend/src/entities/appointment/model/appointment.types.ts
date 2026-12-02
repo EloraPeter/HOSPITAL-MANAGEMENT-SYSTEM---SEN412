@@ -34,3 +34,27 @@ export interface Appointment {
   notes: string;
   created_at: string;
 }
+
+export interface AppointmentWithDetails {
+  id: string;
+  patient_id: string;
+  doctor_id: string;
+  appointment_date: string;
+  time_slot: string;
+  duration_minutes: number;
+  type: string;
+  status: AppointmentStatus;
+  reason: string;
+  notes?: string;
+  created_at: string;
+  updated_at: string;
+  patient: {
+    user: { first_name: string; last_name: string; email: string; phone: string };
+    blood_group: string;
+  };
+  doctor: {
+    user: { first_name: string; last_name: string };
+    specialty: string;
+    department: string;
+  };
+}

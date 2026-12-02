@@ -28,6 +28,8 @@ export const useStaff = (filters: StaffFilters): UseStaffReturn => {
   }, [filters]);
 
   useEffect(() => {
+    // The initial fetch completes asynchronously and updates the loading state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchStaff();
   }, [fetchStaff]);
 

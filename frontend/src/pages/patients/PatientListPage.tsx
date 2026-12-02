@@ -5,6 +5,7 @@ import { patientService } from '@/shared/api/services/patientService';
 import { LoadingSpinner } from '@/shared/ui/feedback/LoadingSpinner';
 import { useAuthStore } from '@/app/store/authStore';
 import type { Patient } from '@/shared/api/types/patient.types';
+import { getApiFailure } from '@/shared/api/apiError';
 
 const PatientListPage: React.FC = () => {
   const navigate = useNavigate();
@@ -27,14 +28,16 @@ const PatientListPage: React.FC = () => {
       const response = await patientService.getAll({ page, per_page: 15 });
       setPatients(response.data);
       setMeta(response.meta);
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Failed to load patients');
+    } catch (err: unknown) {
+      setError(getApiFailure(err).message || 'Failed to load patients');
     } finally {
       setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
+    // Data fetching sets loading state and completes asynchronously.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchPatients(currentPage);
   }, [currentPage, fetchPatients]);
 
@@ -47,7 +50,6 @@ const PatientListPage: React.FC = () => {
   };
 
   const canCreatePatient = hasRole(['admin', 'receptionist']);
-  const canDeletePatient = hasRole(['admin', 'receptionist']);
 
   // Filter patients client-side for search
   const filteredPatients = patients.filter((patient) => {

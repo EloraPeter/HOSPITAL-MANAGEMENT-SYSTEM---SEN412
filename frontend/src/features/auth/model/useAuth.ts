@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/app/store/authStore';
 import { authService } from './auth.service';
 import type { LoginCredentials, RegisterData } from './auth.types';
+import { getApiFailure } from '@/shared/api/apiError';
 
 export const useAuth = () => {
   const navigate = useNavigate();
@@ -19,8 +20,8 @@ export const useAuth = () => {
         refresh_token: '',
       });
       return response;
-    } catch (err: any) {
-      const message = err.response?.data?.message || 'Login failed. Please check your credentials.';
+    } catch (err: unknown) {
+      const message = getApiFailure(err).message || 'Login failed. Please check your credentials.';
       store.setError(message);
       throw err;
     } finally {
@@ -39,8 +40,8 @@ export const useAuth = () => {
         refresh_token: '',
       });
       return response;
-    } catch (err: any) {
-      const message = err.response?.data?.message || 'Registration failed. Please try again.';
+    } catch (err: unknown) {
+      const message = getApiFailure(err).message || 'Registration failed. Please try again.';
       store.setError(message);
       throw err;
     } finally {

@@ -2,9 +2,6 @@
 // Use @use and @forward instead of @import
 // ============================================
 
-// Bootstrap
-@use 'bootstrap/scss/bootstrap';
-
 // Custom styles
 @use './variables' as *;
 @use './mixins' as *;

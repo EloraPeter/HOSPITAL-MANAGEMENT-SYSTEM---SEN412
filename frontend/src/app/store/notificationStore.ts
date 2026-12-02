@@ -25,7 +25,7 @@ interface NotificationActions {
 }
 
 export const useNotificationStore = create<NotificationState & NotificationActions>()(
-  (set, get) => ({
+  (set) => ({
     notifications: [],
     unreadCount: 0,
     stats: null,

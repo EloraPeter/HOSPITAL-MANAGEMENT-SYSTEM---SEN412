@@ -1,7 +1,5 @@
 import type { PatientWithUser } from '@/entities/patient/model/patient.types';
-import type { Doctor } from '@/entities/doctor/model/doctor.types';
 import type { AppointmentWithDetails } from '@/entities/appointment/model/appointment.types';
-import type { Billing } from '@/entities/billing/model/billing.types';
 
 export interface DashboardData {
   stats: DashboardStats;

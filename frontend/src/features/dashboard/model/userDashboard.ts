@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { dashboardService } from './dashboard.service';
 import type { DashboardData } from './dashboard.types';
+import { getApiFailure } from '@/shared/api/apiError';
 
 interface UseDashboardReturn {
   data: DashboardData | null;
@@ -23,8 +24,8 @@ export const useDashboard = (): UseDashboardReturn => {
       const result = await dashboardService.getDashboardData();
       setData(result);
       setLastUpdated(new Date());
-    } catch (err: any) {
-      const message = err.response?.data?.message || err.message || 'Failed to load dashboard data';
+    } catch (err: unknown) {
+      const message = getApiFailure(err).message || 'Failed to load dashboard data';
       setError(message);
     } finally {
       setIsLoading(false);
@@ -32,6 +33,8 @@ export const useDashboard = (): UseDashboardReturn => {
   }, []);
 
   useEffect(() => {
+    // The initial fetch completes asynchronously and updates the loading state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, [fetchData]);
 
